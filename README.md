@@ -186,7 +186,8 @@ SpendSense-AR/
 ├── docs/
 │   ├── ARCHITECTURE.md            # Detailed architecture & WebXR notes
 │   ├── PROJECT_PLAN.md            # Development roadmap
-│   └── TEST_PLAN.md               # Test plan
+│   ├── TEST_PLAN.md               # Test plan
+│   └── screenshots/               # Application UI screenshots (rendered in README)
 ├── frontend/
 │   ├── index.html                 # Vite web entry point
 │   ├── package.json               # Frontend dependencies & scripts
@@ -313,16 +314,43 @@ npm.cmd run build
 
 ---
 
-## 📸 Screenshots
+## 📸 Application Screenshots
 
-> Screenshots are not yet stored in this repository. Add captured images under `docs/screenshots/` and link them below.
+These screenshots capture the live **SpendSense-AR** web application running locally against the Flask API and MySQL 8.0 database.
 
-| Screen | Preview |
-| :--- | :--- |
-| Home Dashboard & Monthly Budget | `<!-- Add screenshot: docs/screenshots/home-dashboard.png -->` *(Placeholder)* |
-| Module 1: QR Risk 3D Overlay | `<!-- Add screenshot: docs/screenshots/qr-risk-3d.png -->` *(Placeholder)* |
-| Module 2: Price-Tag OCR & 3D Budget Card | `<!-- Add screenshot: docs/screenshots/budget-impact-3d.png -->` *(Placeholder)* |
-| WebXR AR Surface Placement (Android) | `<!-- Add screenshot: docs/screenshots/webxr-ar.png -->` *(Placeholder)* |
+### 1. Welcome & Feature Overview
+![SpendSense-AR Welcome Screen](docs/screenshots/01-welcome-landing.png)
+*Landing screen introducing SpendSense-AR's four core capabilities: Live Budget Engine, Security-Vetted QR Scanner, Price-Tag OCR Intelligence, and Genuine WebXR AR.*
+
+### 2. Home Dashboard
+![SpendSense-AR Home Dashboard](docs/screenshots/02-home-dashboard.png)
+*Authenticated monthly overview showing quick-launch module cards (Module 1, Module 2, Budget Configuration, History & Analytics), active financial alerts, and all 9 spending categories.*
+
+### 3. Budget Configuration
+![SpendSense-AR Budget Configuration](docs/screenshots/03-budget-configuration.png)
+*Overall monthly spending limit setup, customizable alert threshold slider (default 80%), and per-category spending limit controls backed by MySQL.*
+
+### 4. Module 1 — QR Code Risk Detection
+![Module 1 QR Code Risk Detection](docs/screenshots/04-qr-risk-scanner.png)
+*Live QR scanner view with framing reticle, scan history access, image upload, and manual text/URL fallback when camera permission is unavailable.*
+
+### 5. Module 2 — Product Price & Budget Impact Scanner
+![Module 2 Price-Tag and Bill Scanner](docs/screenshots/05-price-impact-scanner.png)
+*Dual-mode OCR scanner with tabs for Price-Tag Scanner and Bill / Receipt Scanner, framing guidance, Capture Now, rescan, and image upload recovery options.*
+
+### 6. Transaction History
+![SpendSense-AR Transaction History](docs/screenshots/06-transaction-history.png)
+*Confirmed purchase log with category and date-range filters.*
+
+### 7. Spending Analytics
+![SpendSense-AR Spending Analytics](docs/screenshots/07-spending-analytics.png)
+*Monthly summary KPI cards, category allocation progress bars, daily spending timeline, and input method distribution.*
+
+### 8. Budget Alerts & Notifications
+![SpendSense-AR Budget Alerts](docs/screenshots/08-budget-alerts.png)
+*Server-generated financial warnings and alert threshold policy configuration.*
+
+> **Note:** Active camera WebXR `immersive-ar` surface-placement captures require an ARCore-compatible Android device running Chrome over HTTPS and can be added to `docs/screenshots/` after physical-device testing.
 
 ---
 
