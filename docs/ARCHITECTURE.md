@@ -141,3 +141,4 @@ SpendSense AR requires true 6-Degree-of-Freedom (6DoF) spatial anchoring anchore
 1. **Zero Secret Storage in Repositories**: All database credentials, JWT keys, and configuration secrets are managed via `.env` and excluded via `.gitignore`.
 2. **Explicit User Confirmation**: No transaction is recorded into the persistent ledger without explicit user interaction.
 3. **Camera Stream Privacy**: Camera video streams remain strictly on the client device inside memory and are never transmitted to backend servers. Only parsed textual QR strings and extracted receipt amounts are transmitted.
+

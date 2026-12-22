@@ -109,3 +109,4 @@ SpendSense AR is a personal financial intelligence and budget enforcement system
 ### Phase 6: Verification & Hardening
 - Measure frame budget: WebXR render loop <= 16.6ms (60 FPS) or <= 33.3ms (30 FPS).
 - Test resilience against network disconnects, invalid QR payloads, low-light receipt photography, and uncalibrated phone sensors.
+

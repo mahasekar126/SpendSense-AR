@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -14,23 +15,45 @@ else:
     load_dotenv()
 
 
-class Config:
-    """Base application configuration loaded from environment variables."""
-
-    # Server settings
-    FLASK_ENV = os.getenv("FLASK_ENV", "development")
-    DEBUG = os.getenv("FLASK_DEBUG", "1").lower() in ("1", "true", "yes")
-    HOST = os.getenv("HOST", "127.0.0.1")
-    PORT = int(os.getenv("PORT", "5000"))
-
-    # CORS origins
-    CORS_ORIGINS = [
+def parse_cors_origins() -> list:
+    """
+    Parses CORS origins from environment and adds safe patterns for remote port forwarding.
+    Allows local development origins, explicit user-configured origins, and official
+    VS Code Dev Tunnels / GitHub Codespaces domains without opening access to every origin (*).
+    """
+    configured = [
         origin.strip()
         for origin in os.getenv(
             "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
         ).split(",")
         if origin.strip()
     ]
+
+    # Additional safe regex patterns for VS Code Dev Tunnels and GitHub Codespaces
+    patterns = [
+        re.compile(r"^https://[a-zA-Z0-9.-]+\.app\.github\.dev(:\d+)?$"),
+        re.compile(r"^https://[a-zA-Z0-9.-]+\.devtunnels\.ms(:\d+)?$"),
+        re.compile(r"^https://[a-zA-Z0-9.-]+\.githubpreview\.dev(:\d+)?$"),
+        re.compile(r"^https?://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$"),
+    ]
+
+    return configured + patterns
+
+
+class Config:
+    """Base application configuration loaded from environment variables."""
+
+    # Secret key for token signing & sessions
+    SECRET_KEY = os.getenv("SECRET_KEY", "spendsense_ar_default_secret_dev_key_2026")
+
+    # Server settings (0.0.0.0 binds to all interfaces, enabling VS Code tunnels and LAN access)
+    FLASK_ENV = os.getenv("FLASK_ENV", "development")
+    DEBUG = os.getenv("FLASK_DEBUG", "1").lower() in ("1", "true", "yes")
+    HOST = os.getenv("HOST", "0.0.0.0")
+    PORT = int(os.getenv("PORT", "5000"))
+
+    # CORS origins
+    CORS_ORIGINS = parse_cors_origins()
 
     # Database settings (never store defaults with real production secrets)
     DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
@@ -73,3 +96,4 @@ class Config:
             "DB_USE_PURE": cls.DB_USE_PURE,
             "DB_PASSWORD_CONFIGURED": bool(cls.DB_PASSWORD),
         }
+

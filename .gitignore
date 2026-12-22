@@ -56,9 +56,15 @@ htmlcov/
 .env.*
 !.env.example
 *.env
+*.local
+*.pem
+*.key
 backend/.env
 backend/.env.*
 !backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 
 # Logs and databases
 *.log
@@ -66,3 +72,4 @@ backend/.env.*
 *.db
 tmp/
 temp/
+

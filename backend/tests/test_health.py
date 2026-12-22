@@ -48,6 +48,25 @@ class HealthEndpointTestCase(unittest.TestCase):
         data = json.loads(response.data)
         self.assertEqual(data.get("status_code"), 404)
 
+    def test_cors_configuration(self):
+        """Verifies CORS headers for localhost, VS Code remote tunnels, and rejection of untrusted origins."""
+        # 1. Localhost origin allowed
+        r_local = self.client.get("/api/health", headers={"Origin": "http://localhost:5173"})
+        self.assertEqual(r_local.headers.get("Access-Control-Allow-Origin"), "http://localhost:5173")
+
+        # 2. VS Code GitHub Dev Tunnel allowed
+        r_gh = self.client.get("/api/health", headers={"Origin": "https://workspace-5173.app.github.dev"})
+        self.assertEqual(r_gh.headers.get("Access-Control-Allow-Origin"), "https://workspace-5173.app.github.dev")
+
+        # 3. VS Code DevTunnels.ms allowed
+        r_dt = self.client.get("/api/health", headers={"Origin": "https://workspace-5173.inc1.devtunnels.ms"})
+        self.assertEqual(r_dt.headers.get("Access-Control-Allow-Origin"), "https://workspace-5173.inc1.devtunnels.ms")
+
+        # 4. Untrusted origin blocked (no Allow-Origin header returned)
+        r_evil = self.client.get("/api/health", headers={"Origin": "https://unauthorized-evil-site.com"})
+        self.assertIsNone(r_evil.headers.get("Access-Control-Allow-Origin"))
+
 
 if __name__ == "__main__":
     unittest.main()
+

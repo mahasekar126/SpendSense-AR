@@ -62,3 +62,4 @@ cd D:\SpendSenseAR\backend
 cd D:\SpendSenseAR\frontend
 npm.cmd run build
 ```
+

@@ -7,3 +7,4 @@ Data models mapped to the relational schema defined in database/schema.sql:
 - Transaction: Manual, OCR-detected, and QR-initiated spending records
 - QRVerificationRecord: Cryptographic and structural verification records for QR payloads
 """
+

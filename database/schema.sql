@@ -13,8 +13,6 @@ USE spendsense_ar;
 
 -- -----------------------------------------------------------------------------
 -- 1. Users Table
--- Note: Passwords MUST be hashed using bcrypt or Argon2 before storage.
--- Plaintext passwords are strictly forbidden.
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -66,7 +64,6 @@ CREATE TABLE IF NOT EXISTS user_budgets (
 -- -----------------------------------------------------------------------------
 -- 4. Transactions Table
 -- Individual spending entries initiated manually, via QR scan, or OCR.
--- Transactions must not be silently created without user confirmation.
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS transactions (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -76,6 +73,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     merchant_name VARCHAR(150) NOT NULL,
     transaction_type ENUM('MANUAL', 'QR_SCAN', 'RECEIPT_OCR') NOT NULL DEFAULT 'MANUAL',
     status ENUM('PENDING', 'CONFIRMED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    idempotency_key VARCHAR(64) NULL UNIQUE,
     notes TEXT NULL,
     transaction_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -102,6 +100,9 @@ CREATE TABLE IF NOT EXISTS qr_verification_records (
     parsed_merchant_name VARCHAR(150) NULL,
     parsed_amount DECIMAL(10, 2) NULL,
     verification_status ENUM('UNVERIFIED', 'VALID', 'INVALID', 'SUSPICIOUS') NOT NULL DEFAULT 'UNVERIFIED',
+    risk_level ENUM('LOW', 'CAUTION', 'HIGH', 'UNKNOWN') NOT NULL DEFAULT 'UNKNOWN',
+    risk_score INT NOT NULL DEFAULT 0,
+    risk_reasons JSON NULL,
     verification_notes TEXT NULL,
     scanned_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_qr_verification_user FOREIGN KEY (user_id)
@@ -121,5 +122,6 @@ INSERT IGNORE INTO budget_categories (name, description, icon_name, color_hex) V
 ('Utilities & Bills', 'Electricity, water, gas, internet, phone', 'bolt', '#6366F1'),
 ('Entertainment', 'Movies, games, events, and subscriptions', 'film', '#EC4899'),
 ('Healthcare', 'Medical bills, pharmacies, and insurance', 'heart-pulse', '#EF4444'),
+('Education', 'Tuition, books, courses, and educational supplies', 'academic-cap', '#2563EB'),
 ('Shopping', 'Clothing, electronics, household goods', 'bag', '#8B5CF6'),
 ('Miscellaneous', 'Other unclassified expenses', 'tag', '#6B7280');

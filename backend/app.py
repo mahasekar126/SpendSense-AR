@@ -3,6 +3,11 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from config import Config
 from routes.health import health_bp
+from routes.auth import auth_bp
+from routes.budgets import budgets_bp
+from routes.transactions import transactions_bp
+from routes.qr import qr_bp
+from routes.analytics import analytics_bp
 
 # Configure logging
 logging.basicConfig(
@@ -31,19 +36,53 @@ def create_app(config_class=Config) -> Flask:
 
     # Register blueprints
     app.register_blueprint(health_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(budgets_bp)
+    app.register_blueprint(transactions_bp)
+    app.register_blueprint(qr_bp)
+    app.register_blueprint(analytics_bp)
 
     @app.route("/", methods=["GET"])
     def root():
         return jsonify({
             "service": "SpendSense AR Backend API",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "status": "online",
             "endpoints": {
-                "health": "/api/health"
+                "health": "/api/health",
+                "auth": "/api/auth",
+                "budgets": "/api/budgets",
+                "transactions": "/api/transactions",
+                "qr": "/api/qr",
+                "analytics": "/api/analytics"
             }
         }), 200
 
     # JSON error handlers
+    @app.errorhandler(400)
+    def bad_request(error):
+        return jsonify({
+            "error": "Bad Request",
+            "message": str(error.description) if hasattr(error, "description") else "Invalid request data.",
+            "status_code": 400
+        }), 400
+
+    @app.errorhandler(401)
+    def unauthorized(error):
+        return jsonify({
+            "error": "Unauthorized",
+            "message": "Authentication required.",
+            "status_code": 401
+        }), 401
+
+    @app.errorhandler(403)
+    def forbidden(error):
+        return jsonify({
+            "error": "Forbidden",
+            "message": "Access denied.",
+            "status_code": 403
+        }), 403
+
     @app.errorhandler(404)
     def not_found(error):
         return jsonify({
